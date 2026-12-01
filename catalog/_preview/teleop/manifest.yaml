@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://catalog.wandelbots.io/schema.json
+---
+version: 0.1.0
+name: teleop
+novaOsVersion: ">= 26.6"
+supportsCloud: false
+beta: true
+description: |
+    NOVA Teleoperation: drive the cell's robots with a Meta Quest 3. In
+    passthrough the real robots stay in view and the headset shows where the
+    arm is heading (a ghost of its tool, joint limits near the joints); in the
+    VR room the robots stand in the scene usd-viewer serves. Jog in TCP or
+    joint mode with the controllers, or place a target and run a planned,
+    collision-free motion at the speed of the trigger. The headset registers
+    the robots with the calibration board camera-calibration located, by
+    laying its outline onto the real one. Settings and registrations are kept
+    in NOVA's object store. Needs the NOVA Teleoperation headset app on the
+    Quest, in the same network as the instance.
+    NOTE: This preview app is experimental and only available Wandelbots internal.
+homepage: https://github.com/wb-int/nova-teleop
+app:
+    name: teleop
+    appIcon: app_icon.png
+    healthPath: health
+    containerImage:
+        image: wandelbots.azurecr.io/nova-apps/teleop:0.1.0
+        secrets:
+            - name: pull-secret-wandelbots-azurecr-io
+    port: 3000
+    resources:
+        memory-limit: 1Gi
+    storage:
+        mountPath: /data
+        capacity: 300Mi
