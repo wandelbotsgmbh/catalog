@@ -39,4 +39,4 @@ entries:
     - name: teleop
       version: 0.1.0
     - name: usd-viewer
-      version: 0.39.0
+      version: 0.39.1
