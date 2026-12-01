@@ -36,5 +36,7 @@ entries:
       version: 0.1.3
     - name: stacking-demo-nodejs
       version: 1.0.0
+    - name: teleop
+      version: 0.1.0
     - name: usd-viewer
       version: 0.39.0
