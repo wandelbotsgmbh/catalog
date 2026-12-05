@@ -13,7 +13,7 @@ description: |
     NOVA's IOs (fingers and suction cups), and free bodies fall, collide and
     can be gripped. Bodies can be added, moved and dragged from the app's page
     or by other apps over NATS. Install it next to the usd-viewer. Run one
-    physics backend per cell: usd-physx or usd-physics (a second one waits
+    physics backend per cell: usd-physx or usd-mujoco (a second one waits
     until the first is uninstalled).
     NOTE: This preview app is experimental and only available Wandelbots internal.
 homepage: https://code.wabo.run/ai/physical-ai/usd-viewer/-/blob/main/docs/physx.md

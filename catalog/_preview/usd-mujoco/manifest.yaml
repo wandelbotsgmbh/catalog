@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://catalog.wandelbots.io/schema.json
 ---
-version: 0.46.0
-name: usd-physics
+version: 0.47.0
+name: usd-mujoco
 novaOsVersion: ">= 26.6"
 supportsCloud: true
 beta: true
@@ -12,16 +12,16 @@ description: |
     Bodies can be added, moved and dragged from the app's page or by other
     apps over NATS. The viewer and any other client (teleoperation) see the
     same physics. Install it next to the usd-viewer. Run one physics backend
-    per cell: usd-physics or usd-physx (a second one waits until the first is
+    per cell: usd-mujoco or usd-physx (a second one waits until the first is
     uninstalled).
     NOTE: This preview app is experimental and only available Wandelbots internal.
 homepage: https://code.wabo.run/ai/physical-ai/usd-viewer/-/blob/main/docs/physics.md
 app:
-    name: usd-physics
+    name: usd-mujoco
     appIcon: app_icon.svg
     healthPath: healthz
     containerImage:
-        image: wandelbots.azurecr.io/nova-apps/usd-physics:0.46.0
+        image: wandelbots.azurecr.io/nova-apps/usd-mujoco:0.47.0
         secrets:
             - name: pull-secret-wandelbots-azurecr-io
     port: 3000
