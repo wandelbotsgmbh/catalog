@@ -16,7 +16,7 @@ description: |
     physics backend per cell: usd-physx or usd-mujoco (a second one waits
     until the first is uninstalled).
     NOTE: This preview app is experimental and only available Wandelbots internal.
-homepage: https://code.wabo.run/ai/physical-ai/usd-viewer/-/blob/main/docs/physx.md
+homepage: https://code.wabo.run/ai/physical-ai/usd-viewer/-/blob/main/packages/usd-physx/README.md
 app:
     name: usd-physx
     appIcon: app_icon.svg
