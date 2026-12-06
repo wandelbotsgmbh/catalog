@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://catalog.wandelbots.io/schema.json
+---
+version: 0.47.0
+name: usd-mujoco
+novaOsVersion: ">= 26.6"
+supportsCloud: true
+beta: true
+description: |
+    Physics for the scene the usd-viewer has open, in MuJoCo. The cell's
+    robots follow NOVA, their grippers follow NOVA's IOs (fingers and suction
+    cups), and the scene's free bodies fall, collide and can be gripped.
+    Bodies can be added, moved and dragged from the app's page or by other
+    apps over NATS. The viewer and any other client (teleoperation) see the
+    same physics. Install it next to the usd-viewer. Run one physics backend
+    per cell: usd-mujoco or usd-physx (a second one waits until the first is
+    uninstalled).
+    NOTE: This preview app is experimental and only available Wandelbots internal.
+homepage: https://code.wabo.run/ai/physical-ai/usd-viewer/-/blob/main/packages/usd-physics/README.md
+app:
+    name: usd-mujoco
+    appIcon: app_icon.svg
+    healthPath: healthz
+    containerImage:
+        image: wandelbots.azurecr.io/nova-apps/usd-mujoco:0.47.0
+        secrets:
+            - name: pull-secret-wandelbots-azurecr-io
+    port: 3000
+    resources:
+        memory-limit: 3Gi
