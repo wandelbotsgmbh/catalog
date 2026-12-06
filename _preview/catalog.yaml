@@ -38,5 +38,9 @@ entries:
       version: 1.0.0
     - name: teleop
       version: 0.1.0
+    - name: usd-mujoco
+      version: 0.47.0
+    - name: usd-physx
+      version: 0.47.0
     - name: usd-viewer
       version: 0.44.1

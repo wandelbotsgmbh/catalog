@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://catalog.wandelbots.io/schema.json
+---
+version: 0.47.0
+name: usd-physx
+novaOsVersion: ">= 26.6"
+supportsCloud: true
+beta: true
+description: |
+    Physics for the scene the usd-viewer has open, in NVIDIA PhysX: the
+    engine Isaac Sim runs, without Isaac Sim. The scene's own physics (bodies,
+    colliders, joints, drives and materials) is simulated as PhysX reads it.
+    The cell's robots follow NOVA as NOVA models them, their grippers follow
+    NOVA's IOs (fingers and suction cups), and free bodies fall, collide and
+    can be gripped. Bodies can be added, moved and dragged from the app's page
+    or by other apps over NATS. Install it next to the usd-viewer. Run one
+    physics backend per cell: usd-physx or usd-mujoco (a second one waits
+    until the first is uninstalled).
+    NOTE: This preview app is experimental and only available Wandelbots internal.
+homepage: https://code.wabo.run/ai/physical-ai/usd-viewer/-/blob/main/packages/usd-physx/README.md
+app:
+    name: usd-physx
+    appIcon: app_icon.svg
+    healthPath: healthz
+    containerImage:
+        image: wandelbots.azurecr.io/nova-apps/usd-physx:0.47.0
+        secrets:
+            - name: pull-secret-wandelbots-azurecr-io
+    port: 3000
+    resources:
+        memory-limit: 3Gi
