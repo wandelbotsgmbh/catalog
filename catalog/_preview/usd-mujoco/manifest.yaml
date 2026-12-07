@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://catalog.wandelbots.io/schema.json
 ---
-version: 0.47.0
+version: 0.49.2
 name: usd-mujoco
 novaOsVersion: ">= 26.6"
 supportsCloud: true
@@ -21,7 +21,7 @@ app:
     appIcon: app_icon.svg
     healthPath: healthz
     containerImage:
-        image: wandelbots.azurecr.io/nova-apps/usd-mujoco:0.47.0
+        image: wandelbots.azurecr.io/nova-apps/usd-mujoco:0.49.2
         secrets:
             - name: pull-secret-wandelbots-azurecr-io
     port: 3000
