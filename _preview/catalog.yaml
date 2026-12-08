@@ -37,7 +37,7 @@ entries:
     - name: stacking-demo-nodejs
       version: 1.0.0
     - name: teleop
-      version: 0.1.0
+      version: 0.1.1
     - name: usd-mujoco
       version: 0.50.0
     - name: usd-physx
