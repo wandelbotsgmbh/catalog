@@ -43,4 +43,4 @@ entries:
     - name: usd-physx
       version: 0.50.0
     - name: usd-viewer
-      version: 0.44.1
+      version: 0.50.0
