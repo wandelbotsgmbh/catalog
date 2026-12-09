@@ -1,14 +1,14 @@
 # yaml-language-server: $schema=https://catalog.wandelbots.io/schema.json
 ---
-version: 1.0.0
+version: 1.1.0-preview.1
 name: nova-data-collection
 novaOsVersion: ">= 26.3"
 beta: true
 supportsCloud: true
 description: |
-    Record synchronized robot manipulation data with NOVA and Rerun. Captures robot
-    state, camera streams and IO signals during task execution into .rrd recordings,
-    with session/episode control and dataset listing via a web UI and REST API.
+    Collect synchronized robot, camera and IO data into Rerun episodes. Configure a
+    dataset, record episodes, and compare the first and last camera frames and joint
+    positions. Export training files when the separate export worker is available.
 homepage: https://code.wabo.run/ai/physical-ai/nova-data-collection
 app:
     name: nova-data-collection
@@ -21,7 +21,7 @@ app:
         - name: STORAGE_DIR
           value: "/data/recordings"
     containerImage:
-        image: wandelbots.azurecr.io/nova-services/nova-data-collection:1.0.0
+        image: wandelbots.azurecr.io/nova-apps/nova-data-collection:1.1.0-preview.1
         secrets:
             - name: pull-secret-wandelbots-azurecr-io
     port: 8080
