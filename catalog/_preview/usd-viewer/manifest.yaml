@@ -26,5 +26,9 @@ app:
         secrets:
             - name: pull-secret-wandelbots-azurecr-io
     port: 3000
+    environment:
+        # One import worker: four took ARG3 (50 M triangles) past 2 GiB.
+        - name: DRAW_WORKERS
+          value: "1"
     resources:
-        memory-limit: 1Gi
+        memory-limit: 2Gi
