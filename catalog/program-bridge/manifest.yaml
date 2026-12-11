@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../schema.json
+---
+version: 0.1.0
+name: Program Bridge (Beta)
+novaOsVersion: ">= 26.9"
+supportsCloud: true
+beta: true
+description: |
+    Shows the programs of every NOVA app as NovaFlow nodes.
+    Every app with `@nova.program` functions appears in NovaFlow as one service,
+    and each of its programs as one node with typed inputs. Requires NovaFlow.
+homepage: https://github.com/wandelbotsgmbh
+app:
+    name: program-bridge
+    appIcon: app_icon.png
+    containerImage:
+        image: wandelbots.azurecr.io/nova-apps/program-bridge:0.1.0
+        secrets:
+            - name: pull-secret-wandelbots-azurecr-io
+    port: 8080
+    # The status page answers <urlPath>/health with ok once the bridge runs.
+    healthPath: "health"
