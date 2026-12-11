@@ -27,8 +27,9 @@ app:
             - name: pull-secret-wandelbots-azurecr-io
     port: 3000
     environment:
-        # One import worker: four took ARG3 (50 M triangles) past 2 GiB.
+        # One import worker: more workers barely speed up an import, and each adds memory.
         - name: DRAW_WORKERS
           value: "1"
     resources:
-        memory-limit: 2Gi
+        # ARG3 (50 M triangles) peaks at 2.1 GiB while importing: killed at 2 GiB.
+        memory-limit: 3Gi
