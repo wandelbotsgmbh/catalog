@@ -42,3 +42,5 @@ entries:
       version: 0.50.0
     - name: usd-viewer
       version: 0.54.1
+    - name: zimmer-gripper
+      version: 0.2.0
