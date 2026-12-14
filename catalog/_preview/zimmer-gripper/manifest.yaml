@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://catalog.wandelbots.io/schema.json
+---
+version: 0.2.0
+name: zimmer-gripper
+novaOsVersion: ">= 26.9"
+supportsCloud: false
+beta: true
+description: |
+    Drives a Zimmer GEH6060IL-31-B electric gripper through a Turck
+    TBEN-S2-4IOL IO-Link master (Modbus TCP) from a REST API: set up the
+    connection, calibrate the jaw gap, then open, position or grip with a force
+    limit. An IO bridge lets a NOVA IO drive the gripper, e.g. the Meta Quest
+    grip button through the teleop app: the analog value sets the jaw gap, the
+    jaws close fast down to a set gap and squeeze a workpiece with at most the
+    configured force. Setup, calibration and bridge settings are kept on the
+    app's volume. Swagger UI at the app's root.
+    NOTE: This preview app is experimental and only available Wandelbots internal.
+homepage: https://code.wabo.run/ai/physical-ai/zimmer-gripper-controller
+app:
+    name: zimmer-gripper
+    appIcon: app_icon.png
+    healthPath: health
+    containerImage:
+        image: wandelbots.azurecr.io/nova-apps/zimmer-gripper:0.2.0
+        secrets:
+            - name: pull-secret-wandelbots-azurecr-io
+    port: 3000
+    storage:
+        mountPath: /data
+        capacity: 100Mi
