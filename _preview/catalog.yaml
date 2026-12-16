@@ -41,6 +41,6 @@ entries:
     - name: usd-physx
       version: 0.50.0
     - name: usd-viewer
-      version: 0.58.0
+      version: 0.59.0
     - name: zimmer-gripper
       version: 0.2.0
