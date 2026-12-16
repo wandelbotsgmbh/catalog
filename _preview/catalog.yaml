@@ -5,7 +5,7 @@ entries:
     - name: camera-calibration
       version: 2.4.0
     - name: cameras
-      version: 1.12.1
+      version: 1.13.0
     - name: cartograph
       version: 0.35.0
     - name: collision-world-editor
