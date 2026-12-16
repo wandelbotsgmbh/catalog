@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://catalog.wandelbots.io/schema.json
 ---
-version: 1.1.0-preview.1
+version: 1.1.2
 name: nova-data-collection
 novaOsVersion: ">= 26.3"
 beta: true
@@ -8,7 +8,8 @@ supportsCloud: true
 description: |
     Collect synchronized robot, camera and IO data into Rerun episodes. Configure a
     dataset, record episodes, and compare the first and last camera frames and joint
-    positions. Export training files when the separate export worker is available.
+    positions. Export the saved dataset as LeRobot or GR00T using the included
+    private worker. Recordings and exports share the app's persistent storage.
 homepage: https://code.wabo.run/ai/physical-ai/nova-data-collection
 app:
     name: nova-data-collection
@@ -21,7 +22,7 @@ app:
         - name: STORAGE_DIR
           value: "/data/recordings"
     containerImage:
-        image: wandelbots.azurecr.io/nova-apps/nova-data-collection:1.1.0-preview.1
+        image: wandelbots.azurecr.io/nova-services/nova-data-collection:store-1.1.2
         secrets:
             - name: pull-secret-wandelbots-azurecr-io
     port: 8080
@@ -29,4 +30,4 @@ app:
         mountPath: /data/recordings
         capacity: 300Mi
     resources:
-        memory-limit: 2000Mi
+        memory-limit: 8Gi
