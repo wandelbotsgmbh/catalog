@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://catalog.wandelbots.io/schema.json
+---
+version: 0.1.104
+name: kinex
+novaOsVersion: ">= 26.9"
+supportsCloud: true
+beta: true
+description: |
+    A chat agent for the cell. Sign in with your own model subscription and ask
+    it to look at the cell, plan and move its robots. It works through NOVA's
+    APIs and the apps installed beside it: the usd-viewer's scene and its edit
+    API, the cameras app, usd-physx to try a task in simulation first, the
+    collision-world-editor, and the calibrations stored in the cell. It adds
+    SimReady assets or CAD files dropped into the chat to the scene, and
+    installs the tools it needs in its own sandbox. The chat shows the agent's
+    pictures and results; the other apps update live.
+    NOTE: This preview app is experimental and only available Wandelbots internal.
+homepage: https://github.com/wb-int/kinex-nova
+app:
+    name: kinex
+    appIcon: icon.svg
+    healthPath: healthz
+    containerImage:
+        image: wandelbots.azurecr.io/nova-apps/kinex-nova:0.1.104
+        secrets:
+            - name: pull-secret-wandelbots-azurecr-io
+    port: 8080
+    resources:
+        memory-limit: 3Gi
+    # The workspace: the sign-ins, chat sessions, uploads and installed tools.
+    storage:
+        mountPath: /data
+        capacity: 300Mi
