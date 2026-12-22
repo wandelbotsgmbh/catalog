@@ -39,7 +39,7 @@ entries:
     - name: teleop
       version: 0.1.19
     - name: usd-physx
-      version: 0.50.0
+      version: 0.63.0
     - name: usd-viewer
       version: 0.63.0
     - name: zimmer-gripper
